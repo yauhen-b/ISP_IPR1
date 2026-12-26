@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="ISP_IPR1.Pages.CurrencyConverterPage"
+             Title="Конвертер валют">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <DatePicker x:Name="DatePicker" Date="{x:Static sys:DateTime.Today}" />
+
+			<Picker x:Name="CurrencyPicker"
+                Title="Выберите валюту"
+                ItemsSource="{Binding Rates}"
+                ItemDisplayBinding="{Binding DisplayName}" />
+
+            <Entry x:Name="AmountEntry" Placeholder="Сумма" Keyboard="Numeric" />
+
+            <Button Text="BYN → Валюта" Clicked="OnConvertToCurrencyClicked" />
+            <Button Text="Валюта → BYN" Clicked="OnConvertToBynClicked" />
+
+            <Label x:Name="ResultLabel" FontSize="20" HorizontalOptions="Center" />
+            <Label x:Name="RatesLabel" FontSize="14" TextColor="Gray" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
